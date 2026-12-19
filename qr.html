@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cute QR Code — Dr. Prathikshaa Jeevanandham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0C0C0C;
+      --card: #151417;
+      --ink: #EAECEF;
+      --muted: #9A9EA8;
+      --copper: #C98A6B;
+      --crimson: #B8323A;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(184, 50, 58, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(201, 138, 107, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .layout {
+      max-width: 960px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .layout { grid-template-columns: 1fr 1fr; gap: 48px; }
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--copper);
+    }
+    h1 {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #E7C2AE;
+    }
+    p { color: var(--muted); line-height: 1.65; font-size: 0.96rem; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #141416;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--copper); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(125deg, var(--crimson), #9E2A3B 45%, var(--copper));
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    /* Preview Card */
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas#qrCard {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 32px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(201, 138, 107, 0.3);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: #7D828E;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="controls">
+      <span class="tag">Shareable Scan Card</span>
+      <h1>Cute QR Code for <em>Dr. Prathikshaa</em></h1>
+      <p>
+        Paste your live hosted website link below (after uploading to Netlify Drop, Cloudflare Pages, or Vercel) and download a high-resolution QR card with her 3D animated avatar in the center.
+      </p>
+      <div class="field">
+        <label for="siteUrl">Website URL</label>
+        <input id="siteUrl" type="url" value="https://cultfitt-tech.github.io/dr-prathikshaa/" placeholder="https://your-live-site.com" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="downloadBtn">Download Cute QR PNG</button>
+        <a href="./index.html" class="btn btn-ghost">← Back to Portfolio</a>
+      </div>
+    </div>
+
+    <div class="preview-wrap">
+      <canvas id="qrCard" width="900" height="1120"></canvas>
+      <span class="hint">High error correction (30%) — scans reliably with her avatar badge</span>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('qrCard');
+    const ctx = canvas.getContext('2d');
+    const urlInput = document.getElementById('siteUrl');
+    const avatar = new Image();
+    avatar.src = './assets/rest.jpg';
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawCard() {
+      const url = (urlInput.value || 'https://cultfitt-tech.github.io/dr-prathikshaa/').trim();
+      const W = canvas.width, H = canvas.height;
+
+      // Background card gradient
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#1B1618');
+      bg.addColorStop(0.55, '#111113');
+      bg.addColorStop(1, '#181417');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft top glow
+      const glow = ctx.createRadialGradient(W / 2, 190, 20, W / 2, 190, 380);
+      glow.addColorStop(0, 'rgba(201, 138, 107, 0.22)');
+      glow.addColorStop(1, 'rgba(201, 138, 107, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Header text
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C98A6B';
+      ctx.font = '500 22px "JetBrains Mono", monospace';
+      ctx.fillText('MBBS · CRRI · TNMC 221534', W / 2, 92);
+
+      ctx.fillStyle = '#F8F9FA';
+      ctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Dr. Prathikshaa', W / 2, 152);
+
+      ctx.fillStyle = '#E7C2AE';
+      ctx.font = 'italic 46px "Instrument Serif", Georgia, serif';
+      ctx.fillText('Jeevanandham', W / 2, 202);
+
+      // Cute white QR frame
+      const qrBoxSize = 620;
+      const qrX = (W - qrBoxSize) / 2;
+      const qrY = 256;
+      ctx.save();
+      roundRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 56);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(201, 138, 107, 0.45)';
+      ctx.stroke();
+      ctx.restore();
+
+      // Generate QR (ECC H = 30% so center avatar scans cleanly)
+      if (typeof qrcode === 'function') {
+        const qr = qrcode(0, 'H');
+        qr.addData(url);
+        qr.make();
+        const count = qr.getModuleCount();
+        const pad = 54;
+        const gridSize = qrBoxSize - pad * 2;
+        const cell = gridSize / count;
+        const centerMin = count * 0.35;
+        const centerMax = count * 0.65;
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            // Clear a circular window in the center for her cute avatar
+            if (r > centerMin && r < centerMax && c > centerMin && c < centerMax) continue;
+            if (!qr.isDark(r, c)) continue;
+
+            const x = qrX + pad + c * cell;
+            const y = qrY + pad + r * cell;
+            const isFinder =
+              (r < 7 && c < 7) ||
+              (r < 7 && c >= count - 7) ||
+              (r >= count - 7 && c < 7);
+
+            ctx.fillStyle = isFinder ? '#9E2A3B' : '#1A1618';
+            ctx.beginPath();
+            ctx.arc(x + cell / 2, y + cell / 2, cell * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Center cute avatar badge
+      const avR = 88;
+      const cx = W / 2;
+      const cy = qrY + qrBoxSize / 2;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, avR + 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#C98A6B';
+      ctx.stroke();
+      ctx.restore();
+
+      if (avatar.complete && avatar.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, avR, 0, Math.PI * 2);
+        ctx.clip();
+        // Focus slightly upward on her face
+        ctx.drawImage(avatar, cx - avR * 1.15, cy - avR * 1.05, avR * 2.3, avR * 2.3);
+        ctx.restore();
+      }
+
+      // Tiny cute heart accent below avatar
+      ctx.fillStyle = '#B8323A';
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('♥  Scan to visit portfolio', W / 2, qrY + qrBoxSize + 72);
+
+      ctx.fillStyle = '#7D828E';
+      ctx.font = '400 22px "JetBrains Mono", monospace';
+      const shortUrl = url.replace(/^https?:\/\//, '').slice(0, 42);
+      ctx.fillText(shortUrl, W / 2, qrY + qrBoxSize + 116);
+    }
+
+    avatar.onload = drawCard;
+    urlInput.addEventListener('input', drawCard);
+    window.addEventListener('load', drawCard);
+    drawCard();
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      drawCard();
+      const a = document.createElement('a');
+      a.download = 'Dr-Prathikshaa-Cute-QR.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+  </script>
+</body>
+</html>
